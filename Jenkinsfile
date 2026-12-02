@@ -5,6 +5,7 @@ pipeline {
     environment {
         REGISTRY = "localhost:5000"
         IMAGE_NAME = "yash-app"
+        PYTHON_EXE = "C:/Users/STUDENT/AppData/Local/Programs/Python/Python313/python.exe"
         DOCKER_EXE = "C:/Users/STUDENT/AppData/Local/Programs/DockerDesktop/resources/bin/docker.exe"
     }
 
@@ -17,8 +18,8 @@ pipeline {
 
         stage('2. Application Build & Test') {
             steps {
-                bat 'python --version'
-                bat 'python app.py'
+                bat "\"${PYTHON_EXE}\" --version"
+                bat "\"${PYTHON_EXE}\" app.py"
             }
         }
 
@@ -39,7 +40,7 @@ pipeline {
     post {
         success {
             echo "Pipeline succeeded!"
-            echo "Image: ${REGISTRY}/${IMAGE_NAME}:${BUILD_NUMBER}"
+            echo "Image ${REGISTRY}/${IMAGE_NAME}:${BUILD_NUMBER} is available in the registry."
         }
 
         failure {
